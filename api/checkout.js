@@ -82,6 +82,8 @@ export async function POST(request) {
           },
         }],
         phone_number_collection: { enabled: true },
+        // Campo «Agregar código promocional» (cupones creados en el panel de Stripe).
+        allow_promotion_codes: true,
         // La cuenta de Stripe puede compartirse con otros negocios: el
         // webhook solo procesa los pagos que llevan esta marca.
         metadata: { tienda: 'tiribon' },

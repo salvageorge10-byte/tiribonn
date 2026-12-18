@@ -13,11 +13,11 @@ export const MONEDA = 'eur';
 
 /* Envío según el país, lo paga el cliente. Precio en euros.
    El orden es el del selector del carrito.
-   9 € a cualquier país (18/12/2026: equivale a los US$10 de antes). */
+   10 € a cualquier país (18/12/2026). */
 export const ENVIOS = {
-  MX: { nombre: 'México',               precio: 9 },
-  ES: { nombre: 'España',               precio: 9 },
-  DO: { nombre: 'República Dominicana', precio: 9 },
+  MX: { nombre: 'México',               precio: 10 },
+  ES: { nombre: 'España',               precio: 10 },
+  DO: { nombre: 'República Dominicana', precio: 10 },
 };
 
 /* Máximo de unidades por producto en un mismo pedido. */

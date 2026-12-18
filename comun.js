@@ -97,7 +97,7 @@ function addToCart(id, qty = 1) {
   if (hit) hit.qty += suma;
   else cart.push({ id, name: p.full, color: p.color, img: p.img, thumb: imgChico(p), type: p.type, qty: suma });
   saveCart();
-  px('AddToCart', { content_ids: [id], content_name: p.full, content_type: 'product', contents: [{ id, quantity: suma }], value: precioUnidad(p, totalToallas()) * suma, currency: 'USD' });
+  px('AddToCart', { content_ids: [id], content_name: p.full, content_type: 'product', contents: [{ id, quantity: suma }], value: precioUnidad(p, totalToallas()) * suma, currency: 'EUR' });
   renderCart();
   cartBtn.classList.add('is-bump');
   setTimeout(() => cartBtn.classList.remove('is-bump'), 600);
@@ -123,7 +123,9 @@ function renderCart() {
   } else {
     itemsEl.innerHTML = cart.map((i) => {
       const max = quedan(i.id);
-      const aviso = max <= 0
+      // Sin stock cargado (servidor caído o vista local) no se muestra nada.
+      const aviso = !STOCK ? ''
+        : max <= 0
         ? '<p class="c-stock is-out">Agotada: quítala para poder pagar</p>'
         : i.qty > max ? `<p class="c-stock is-out">Solo quedan ${max}</p>`
         : `<p class="c-stock">${max === 1 ? 'Última unidad' : `Quedan ${max}`}</p>`;
@@ -247,7 +249,7 @@ payBtn.addEventListener('click', async () => {
     content_ids: cart.map((i) => i.id), content_type: 'product',
     contents: cart.map(({ id, qty }) => ({ id, quantity: qty })),
     num_items: cart.reduce((n, i) => n + i.qty, 0),
-    value: totalPrice(), currency: 'USD',
+    value: totalPrice(), currency: 'EUR',
   });
 
   try {

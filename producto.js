@@ -20,7 +20,7 @@ if (!prod) {
   /* ---- cabecera del documento ---- */
   document.title = `${prod.full} — TIRIBON`;
   $('#meta-desc').setAttribute('content', prod.desc);
-  px('ViewContent', { content_ids: [prod.id], content_name: prod.full, content_type: 'product', value: prod.price || 0, currency: 'USD' });
+  px('ViewContent', { content_ids: [prod.id], content_name: prod.full, content_type: 'product', value: prod.price || 0, currency: 'EUR' });
 
   /* ---- ruta ---- */
   const cat = $('#crumb-cat');
@@ -100,7 +100,7 @@ if (!prod) {
   const conPrecio = !prod.soon || esToalla;
   $('#pdp-price').textContent = conPrecio ? precio(prod.price) : 'Próximamente';
   $('#pdp-price').classList.toggle('is-price', conPrecio);
-  if (prod.soon && esToalla) $('#pdp-price').insertAdjacentHTML('afterend', '<p class="prod-soon">Próximamente</p>');
+  if (prod.soon && esToalla) $('#pdp-price').insertAdjacentHTML('afterend', `<p class="prod-soon">Próximamente${prod.llega ? ` ${prod.llega}` : ''}</p>`);
   if (prod.soon) $('.pdp-buy').hidden = true;
   else $('#pdp-price').insertAdjacentHTML('afterend', `<p class="pdp-left" data-stock-for="${prod.id}"></p>` +
     (esToalla ? `<p class="pdp-mayor">Por mayor: desde ${MAYORISTA.desde} toallas, <b>${precio(MAYORISTA.precio)}</b> cada una. Puedes combinar diseños.</p>` : ''));

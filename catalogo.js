@@ -80,7 +80,7 @@ const TOWELS = [
   {
     id: 'toalla-rockcat',
     type: 'toalla',
-    price: 45,
+    price: 42,
     name: 'Rockcat',
     full: 'Toalla de Microfibra Rockcat',
     color: 'Edición Lucas Baró',
@@ -91,7 +91,7 @@ const TOWELS = [
   {
     id: 'toalla-crazy-penguin',
     type: 'toalla',
-    price: 45,
+    price: 42,
     name: 'Crazy Penguin',
     full: 'Toalla de Microfibra Crazy Penguin',
     color: 'Edición Lucas Baró',
@@ -102,7 +102,7 @@ const TOWELS = [
   {
     id: 'toalla-iconos',
     type: 'toalla',
-    price: 45,
+    price: 42,
     name: 'Iconos',
     full: 'Toalla de Microfibra Iconos',
     color: 'Edición Lucas Baró',
@@ -113,7 +113,7 @@ const TOWELS = [
   {
     id: 'toalla-save-the-planet',
     type: 'toalla',
-    price: 45,
+    price: 42,
     name: 'Save the Planet',
     full: 'Toalla de Microfibra Save the Planet',
     color: 'Edición Lucas Baró',
@@ -124,7 +124,7 @@ const TOWELS = [
   {
     id: 'toalla-fondo-del-mar',
     type: 'toalla',
-    price: 45,
+    price: 42,
     soon: true,
     name: 'Fondo del Mar',
     full: 'Toalla de Microfibra Fondo del Mar',
@@ -136,7 +136,7 @@ const TOWELS = [
   {
     id: 'toalla-pulpo',
     type: 'toalla',
-    price: 45,
+    price: 42,
     soon: true,
     name: 'Pulpo',
     full: 'Toalla de Microfibra Pulpo',
@@ -144,6 +144,31 @@ const TOWELS = [
     cw: '170%', cx: '-35%', cy: '-35%',
     img: 'images/toallas/pulpo.webp',
     desc: 'Un pulpo con sombrero que se ríe a carcajadas entre una bolsa, una botella y una pelota, en verdes sobre verde. Microfibra ultraligera y de secado rápido, para viaje, playa, piscina y deporte.',
+  },  {
+    id: 'toalla-robot',
+    type: 'toalla',
+    price: 42,
+    soon: true,
+    llega: 2027,
+    name: 'Robot',
+    full: 'Toalla de Microfibra Robot',
+    color: 'Edición Lucas Baró',
+    cw: '170%', cx: '-35%', cy: '-35%',
+    img: 'images/toallas/robot.webp',
+    desc: 'Un robot amarillo que saluda con una sonrisa, con las articulaciones en verde lima y el botón ON en el pecho, sobre un fondo que pasa del naranja al amarillo. Microfibra ultraligera y de secado rápido, para viaje, playa, piscina y deporte.',
+  },
+  {
+    id: 'toalla-maquinas',
+    type: 'toalla',
+    price: 42,
+    soon: true,
+    llega: 2027,
+    name: 'Máquinas',
+    full: 'Toalla de Microfibra Máquinas',
+    color: 'Edición Lucas Baró',
+    cw: '170%', cx: '-35%', cy: '-35%',
+    img: 'images/toallas/maquinas.webp',
+    desc: 'Aparatos, cables y enchufes enredados en trazo negro sobre un fucsia que se vuelve violeta hacia abajo. Microfibra ultraligera y de secado rápido, para viaje, playa, piscina y deporte.',
   },
 ];
 
@@ -171,18 +196,19 @@ const srcsetDe = (p) =>
 
 const ALL = [...PRODUCTS, ...TOWELS];
 
-/* Toallas: US$45,00 (cambiado a pedido el 29/09/2026; antes US$30,00);
+/* Toallas: 42,00 € (18/12/2026; antes US$45,00, y antes US$30,00);
    Fondo del Mar y Pulpo: mismo precio que las demás y «soon» (04/11/2026;
    antes US$49,00). Se ven con su precio pero todavía no se venden.
+   Robot y Máquinas (18/12/2026): «soon» con «llega: 2027», salen en 2027.
    Camisetas: marcadas «soon», se ven pero todavía no se venden.
    El cobro es con Stripe (api/checkout.js) y los precios que se cobran
    salen de api/_productos.js: un cambio de precio va en los dos lados.
    El stock y el costo de envío los manda /api/tienda (ver comun.js). */
-const precio = (n) => `US$${n.toFixed(2)}`;
+const precio = (n) => `${n.toFixed(2).replace('.', ',')} €`;
 const find = (id) => ALL.find((x) => x.id === id);
 
 /* Precio por mayor (pedido de la clienta, 03/11/2026): desde 5 toallas
-   en el mismo pedido, sumando diseños distintos, cada una sale US$30,00.
+   en el mismo pedido, sumando diseños distintos, cada una sale 30,00 €.
    Lo mismo en api/_productos.js, que es el que cobra. */
 const MAYORISTA = { desde: 5, precio: 30 };
 const esMayorista = (toallas) => toallas >= MAYORISTA.desde;

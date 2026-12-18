@@ -73,7 +73,7 @@ $('#tow-grid').innerHTML = TOWELS.map(
     <a class="twl-name" href="producto.html?id=${t.id}">${t.name}</a>
     ${t.soon
       ? `<p class="twl-price">${precio(t.price)}</p>
-    <p class="prod-soon">Próximamente</p>`
+    <p class="prod-soon">Próximamente${t.llega ? ` ${t.llega}` : ''}</p>`
       : `<p class="twl-price">${precio(t.price)} <span class="twl-left" data-stock-for="${t.id}"></span></p>
     <button class="twl-add" data-add="${t.id}">Añadir al pedido</button>`}
   </article>`
